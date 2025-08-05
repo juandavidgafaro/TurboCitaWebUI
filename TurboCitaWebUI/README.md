@@ -1,69 +1,127 @@
-# React + TypeScript + Vite
+# TurboCita Web UI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web para gestión de clientes y vehículos desarrollada con React, TypeScript y Material-UI.
 
-Currently, two official plugins are available:
+## 🚀 Características
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Arquitectura Modular**: Sigue el patrón de arquitectura modular con separación clara de responsabilidades
+- **TypeScript**: Desarrollo con tipado estático para mayor robustez
+- **Material-UI**: Interfaz de usuario moderna y responsive
+- **React Router**: Navegación entre páginas
+- **Formularios Validados**: Validación en tiempo real de formularios
+- **Notificaciones**: Sistema de notificaciones para feedback al usuario
 
-## Expanding the ESLint configuration
+## 📁 Estructura del Proyecto
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── core/                    # Lógica de negocio y servicios
+│   ├── constants/          # Constantes del sistema
+│   ├── services/           # Servicios de API
+│   └── types/              # Tipos TypeScript
+├── features/               # Módulos de características
+│   ├── clientes/          # Gestión de clientes
+│   └── vehiculos/         # Gestión de vehículos
+├── shared/                 # Componentes compartidos
+│   ├── components/         # Componentes reutilizables
+│   │   ├── Layout/        # Componentes de layout
+│   │   └── UI/            # Componentes de UI
+└── App.tsx                # Componente principal
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🛠️ Tecnologías Utilizadas
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- **React 19.1.0**: Biblioteca de interfaz de usuario
+- **TypeScript 5.8.3**: Superset de JavaScript con tipado estático
+- **Material-UI 5.15.0**: Biblioteca de componentes de Material Design
+- **React Router 6.20.0**: Enrutamiento de la aplicación
+- **Vite 7.0.4**: Herramienta de construcción rápida
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🚀 Instalación y Ejecución
+
+### Prerrequisitos
+
+- Node.js (versión 18 o superior)
+- npm o yarn
+
+### Instalación
+
+1. Clonar el repositorio:
+```bash
+git clone <url-del-repositorio>
+cd TurboCitaWebUI
 ```
+
+2. Instalar dependencias:
+```bash
+npm install
+```
+
+3. Ejecutar en modo desarrollo:
+```bash
+npm run dev
+```
+
+4. Construir para producción:
+```bash
+npm run build
+```
+
+## 📋 Funcionalidades
+
+### Gestión de Clientes
+- Registro de nuevos clientes
+- Validación de formularios
+- Campos requeridos: nombres, apellidos, tipo de documento, número de documento, dirección, sexo, celular
+- Campo opcional: correo electrónico
+
+### Gestión de Vehículos
+- Registro de vehículos de clientes
+- Validación de formularios
+- Campos requeridos: nombres, apellidos, tipo de documento, número de documento, tipo de vehículo, placa
+
+## 🎨 Interfaz de Usuario
+
+- **Sidebar**: Navegación lateral con opciones de Clientes y Vehículos
+- **Formularios**: Diseño limpio y responsive
+- **Notificaciones**: Feedback visual para acciones del usuario
+- **Tema**: Diseño consistente con Material Design
+
+## 🔧 Configuración
+
+### Variables de Entorno
+
+Crear archivo `.env` en la raíz del proyecto:
+
+```env
+VITE_API_URL=http://localhost:3001/api
+```
+
+## 📝 Scripts Disponibles
+
+- `npm run dev`: Ejecuta el servidor de desarrollo
+- `npm run build`: Construye la aplicación para producción
+- `npm run preview`: Previsualiza la build de producción
+- `npm run lint`: Ejecuta el linter
+
+## 🤝 Contribución
+
+1. Fork el proyecto
+2. Crear una rama para tu feature (`git checkout -b feature/AmazingFeature`)
+3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
+4. Push a la rama (`git push origin feature/AmazingFeature`)
+5. Abrir un Pull Request
+
+## 📄 Licencia
+
+Este proyecto está bajo la Licencia MIT. Ver el archivo `LICENSE` para más detalles.
+
+## 👥 Autores
+
+- **Tu Nombre** - *Desarrollo inicial* - [TuUsuario](https://github.com/TuUsuario)
+
+## 🙏 Agradecimientos
+
+- Material-UI por los componentes de interfaz
+- React Team por el framework
+- TypeScript Team por el sistema de tipos
