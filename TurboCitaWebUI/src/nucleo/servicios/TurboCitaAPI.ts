@@ -1,6 +1,8 @@
 import { APP_CONFIG } from '../../configuraciones/configuracionesAPP';
 import type { ModeloCliente } from '../modelos/ModeloCliente';
-import type { ApiResponse } from '../types';
+import type { ModeloVehiculo } from '../modelos/ModeloVehiculo';
+import type { ModeloConsultarClientePorIdentificacion } from '../modelos/solicitudes/ModeloConsultarClientePorIdentificacion';
+import type { ApiResponse } from '../tipos';
 
 class ServicioTurboCitaAPI {
   private urlBase: string;
@@ -17,9 +19,9 @@ class ServicioTurboCitaAPI {
   ): Promise<ApiResponse<T>> {
     try {
       const url = `${this.urlBase}${endpoint}`;
+
       const respuesta = await fetch(url, {
         headers: {
-          'Content-Type': 'application/json',
           ...opciones.headers,
         },
         ...opciones,
@@ -71,30 +73,67 @@ class ServicioTurboCitaAPI {
     });
   }
 
+  async consultarClientePorIdentificacion(
+    informacion: ModeloConsultarClientePorIdentificacion,
+  ): Promise<ApiResponse<ModeloCliente>> {
+    const params = new URLSearchParams({
+      tipoDocumento: informacion.tipoDocumento,
+      numeroDocumento: informacion.numeroDocumento,
+    });
 
-/*   async obtenerClientes(): Promise<ApiResponse<Cliente[]>> {
-    return this.realizarPeticion<Cliente[]>('/clientes');
+    return this.realizarPeticion<ModeloCliente>(
+      `/Cliente/ConsultarClientePorIdentificacion?${params.toString()}`,
+      {
+        method: 'GET',
+        headers: {
+          'Fuente': this.fuente,
+        }
+      });
   }
 
-  async buscarCliente(tipoDocumento: string, numeroDocumento: string): Promise<ApiResponse<Cliente>> {
-    return this.realizarPeticion<Cliente>(`/clientes/buscar?tipoDocumento=${tipoDocumento}&numeroDocumento=${numeroDocumento}`);
-  }
+  async eliminarCliente(
+      clienteId: number,
+    ): Promise<ApiResponse<void>> {
 
-  // Servicios para Vehículos
-  async registrarVehiculo(vehiculo: Omit<Vehiculo, 'id'>): Promise<ApiResponse<Vehiculo>> {
-    return this.realizarPeticion<Vehiculo>('/vehiculos', {
+      return this.realizarPeticion<void>(
+        `/Cliente/${clienteId}/Eliminar`,
+        {
+          method: 'DELETE',
+          headers: {
+            'Fuente': this.fuente,
+          }
+        });
+    }
+
+
+  // async obtenerClientes(): Promise<ApiResponse<Cliente[]>> {
+  //   return this.realizarPeticion<Cliente[]>('/clientes');
+  // }
+
+  // async buscarCliente(tipoDocumento: string, numeroDocumento: string): Promise<ApiResponse<Cliente>> {
+  //   return this.realizarPeticion<Cliente>(`/clientes/buscar?tipoDocumento=${tipoDocumento}&numeroDocumento=${numeroDocumento}`);
+  // }
+
+  //Servicios para Vehículos
+  async registrarVehiculo(vehiculo: ModeloVehiculo): Promise<ApiResponse<void>> {
+
+    return this.realizarPeticion<void>('/Vehiculo', {
       method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Fuente': this.fuente,
+      },
       body: JSON.stringify(vehiculo),
     });
   }
 
-  async obtenerVehiculos(): Promise<ApiResponse<Vehiculo[]>> {
-    return this.realizarPeticion<Vehiculo[]>('/vehiculos');
-  }
+  // async obtenerVehiculos(): Promise<ApiResponse<Vehiculo[]>> {
+  //   return this.realizarPeticion<Vehiculo[]>('/vehiculos');
+  // }
 
-  async buscarVehiculo(tipoDocumento: string, numeroDocumento: string): Promise<ApiResponse<Vehiculo[]>> {
-    return this.realizarPeticion<Vehiculo[]>(`/vehiculos/buscar?tipoDocumento=${tipoDocumento}&numeroDocumento=${numeroDocumento}`);
-  } */
+  // async buscarVehiculo(tipoDocumento: string, numeroDocumento: string): Promise<ApiResponse<Vehiculo[]>> {
+  //   return this.realizarPeticion<Vehiculo[]>(`/vehiculos/buscar?tipoDocumento=${tipoDocumento}&numeroDocumento=${numeroDocumento}`);
+  // } 
 }
 
 export const servicioTurboCitaAPI = new ServicioTurboCitaAPI(); 

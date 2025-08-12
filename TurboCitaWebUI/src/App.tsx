@@ -1,10 +1,14 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { CssBaseline } from '@mui/material';
-import { RegistroClientePage } from './funcionalidades/clientes/paginas/RegistroClientePage';
-import { RegistroVehiculoPage } from './funcionalidades/vehiculos/paginas/RegistroVehiculoPage';
+import { RegistroClientePg } from './funcionalidades/clientes/paginas/RegistroClientePg';
+import { RegistroVehiculoPg } from './funcionalidades/vehiculos/paginas/RegistroVehiculoPg';
+import ConsultarClientePg from './funcionalidades/clientes/paginas/ConsultarClientePg';
+import GestionCitasPg from './funcionalidades/citas/paginas/GestionCitasPg';
+import GestionClientePg from './funcionalidades/clientes/paginas/GestionClientePg';
+import { SeccionInicio } from './compartido/componentes/Secciones/Inicio';
+import { EliminarClientePg } from './funcionalidades/clientes/paginas/EliminarClientePg';
 
-// Crear tema personalizado
 const tema = createTheme({
   palette: {
     primary: {
@@ -25,9 +29,15 @@ function App() {
       <CssBaseline />
       <Router>
         <Routes>
-          <Route path="/" element={<Navigate to="/clientes" replace />} />
-          <Route path="/clientes" element={<RegistroClientePage />} />
-          <Route path="/vehiculos" element={<RegistroVehiculoPage />} />
+          <Route path="/" element={<SeccionInicio />} />
+          <Route path="/clientes/" element={<GestionClientePg />} />
+          <Route path="/clientes/registro" element={<RegistroClientePg />} />
+          <Route path="/clientes/consultar" element={<ConsultarClientePg fuente="clientes"/>} />
+          <Route path="/clientes/eliminar" element={<EliminarClientePg />} />
+          <Route path="/vehiculos/consultar-cliente" element={<ConsultarClientePg fuente="vehiculos"/>} />
+          <Route path="/vehiculos/registro/:clienteId" element={<RegistroVehiculoPg />} />
+          <Route path="/citas/consultar-cliente" element={<ConsultarClientePg fuente="citas"/>} />
+          <Route path="/citas/gestion" element={<GestionCitasPg />} />
         </Routes>
       </Router>
     </ThemeProvider>

@@ -12,7 +12,8 @@ import {
 } from '@mui/material';
 import type { SelectChangeEvent } from '@mui/material';
 import type { ModeloVehiculo } from '../../../nucleo/modelos/ModeloVehiculo';
-import { TIPOS_DOCUMENTO, TIPOS_VEHICULO, MESSAGES } from '../../../nucleo/constants';
+import { MENSAJES } from '../../../nucleo/constantes/MensajesCons';
+import { TIPOS_VEHICULO } from '../../../nucleo/tipos/vehiculo.tipo';
 
 interface PropsFormularioVehiculo {
   onSubmit: (data: ModeloVehiculo) => void;
@@ -20,6 +21,7 @@ interface PropsFormularioVehiculo {
 }
 
 const datosIniciales: ModeloVehiculo = {
+  clienteId: 0,
   tipoVehiculo: '',
   placa: '',
 };
@@ -28,19 +30,7 @@ export const VehiculoForm: React.FC<PropsFormularioVehiculo> = ({ onSubmit, carg
   const [datosFormulario, setDatosFormulario] = useState<ModeloVehiculo>(datosIniciales);
   const [errores, setErrores] = useState<Partial<ModeloVehiculo>>({});
 
-  const manejarCambio = (campo: keyof ModeloVehiculo) => (
-    evento: React.ChangeEvent<HTMLInputElement> | SelectChangeEvent
-  ) => {
-    const valor = evento.target.value as string;
-    setDatosFormulario(prev => ({ ...prev, [campo]: valor }));
-    
-    // Limpiar error del campo
-    if (errores[campo]) {
-      setErrores(prev => ({ ...prev, [campo]: '' }));
-    }
-  };
-
-  const manejarCambioSelect = (campo: keyof ModeloVehiculo) => (
+  const manejarCambioSelectores = (campo: keyof ModeloVehiculo) => (
     evento: SelectChangeEvent
   ) => {
     const valor = evento.target.value as string;
@@ -51,7 +41,7 @@ export const VehiculoForm: React.FC<PropsFormularioVehiculo> = ({ onSubmit, carg
     }
   };
 
-  const manejarCambioInput = (campo: keyof ModeloVehiculo) => (
+  const manejarCambioCamposEntrada = (campo: keyof ModeloVehiculo) => (
     evento: React.ChangeEvent<HTMLInputElement>
   ) => {
     const valor = evento.target.value;
@@ -66,10 +56,10 @@ export const VehiculoForm: React.FC<PropsFormularioVehiculo> = ({ onSubmit, carg
     const nuevosErrores: Partial<ModeloVehiculo> = {};
 
     if (!datosFormulario.tipoVehiculo) {
-      nuevosErrores.tipoVehiculo = MESSAGES.ERROR.REQUIRED_FIELD;
+      nuevosErrores.tipoVehiculo = MENSAJES.ERROR.CAMPO_REQUERIDO;
     }
     if (!datosFormulario.placa.trim()) {
-      nuevosErrores.placa = MESSAGES.ERROR.REQUIRED_FIELD;
+      nuevosErrores.placa = MENSAJES.ERROR.CAMPO_REQUERIDO;
     }
 
     setErrores(nuevosErrores);
@@ -81,6 +71,7 @@ export const VehiculoForm: React.FC<PropsFormularioVehiculo> = ({ onSubmit, carg
     
     if (validarFormulario()) {
       onSubmit(datosFormulario);
+      setDatosFormulario(datosIniciales);
     }
   };
 
@@ -113,34 +104,32 @@ export const VehiculoForm: React.FC<PropsFormularioVehiculo> = ({ onSubmit, carg
 
       <Grid container spacing={3}>
 
-        {/* Tipo de Vehículo */}
         <Grid item xs={12} md={6}>
           <FormControl fullWidth error={!!errores.tipoVehiculo} required>
-            <InputLabel>Tipo de Vehículo *</InputLabel>
+            <InputLabel>Tipo de Vehículo</InputLabel>
             <Select
               value={datosFormulario.tipoVehiculo}
               label="Tipo de Vehículo *"
-              onChange={manejarCambioSelect('tipoVehiculo')}
+              onChange={manejarCambioSelectores('tipoVehiculo')}
             >
               <MenuItem value="">
                 <em>Seleccionar.....</em>
               </MenuItem>
               {TIPOS_VEHICULO.map((tipo) => (
-                <MenuItem key={tipo.value} value={tipo.value}>
-                  {tipo.label}
+                <MenuItem key={tipo.valor} value={tipo.valor}>
+                  {tipo.etiqueta}
                 </MenuItem>
               ))}
             </Select>
           </FormControl>
         </Grid>
 
-        {/* Placa */}
         <Grid item xs={12} md={6}>
           <TextField
             fullWidth
-            label="Placa *"
+            label="Placa"
             value={datosFormulario.placa}
-            onChange={manejarCambioInput('placa')}
+            onChange={manejarCambioCamposEntrada('placa')}
             error={!!errores.placa}
             helperText={errores.placa}
             required

@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { SeccionInicio } from '../../../compartido/componentes/Secciones/Inicio';
-import { ClienteForm } from '../componentes/ClienteForm';
-import { Notificaion } from '../../../compartido/componentes/UI/Notificacion';
+import { RegistroClienteForm } from '../componentes/RegistroClienteForm';
+import { Notificacion } from '../../../compartido/componentes/UI/Notificacion';
 import { servicioTurboCitaAPI } from '../../../nucleo/servicios/TurboCitaAPI';
-import { MESSAGES } from '../../../nucleo/constants';
+import { MENSAJES } from '../../../nucleo/constantes/MensajesCons';
 import type { ModeloCliente } from '../../../nucleo/modelos/ModeloCliente';
 
-export const RegistroClientePage: React.FC = () => {
+export const RegistroClientePg: React.FC = () => {
   const [cargando, setCargando] = useState(false);
   const [notificacion, setNotificacion] = useState({
     abierto: false,
@@ -19,26 +19,25 @@ export const RegistroClientePage: React.FC = () => {
     
     try {
       const respuesta = await servicioTurboCitaAPI.registrarCliente(datosFormulario);
-      debugger;
       
       if (respuesta.success) {
         setNotificacion({
           abierto: true,
           titulo: 'Registro Exitoso',
-          mensaje: MESSAGES.SUCCESS.CLIENTE_REGISTRADO,
+          mensaje: MENSAJES.EXITO.CLIENTE_REGISTRADO,
         });
       } else {
         setNotificacion({
           abierto: true,
           titulo: 'Error',
-          mensaje: respuesta.error || MESSAGES.ERROR.GENERAL_ERROR,
+          mensaje: respuesta.error || MENSAJES.ERROR.ERROR_GENERAL,
         });
       }
     } catch (error) {
       setNotificacion({
         abierto: true,
         titulo: 'Error',
-        mensaje: MESSAGES.ERROR.GENERAL_ERROR,
+        mensaje: MENSAJES.ERROR.ERROR_GENERAL,
       });
     } finally {
       setCargando(false);
@@ -51,8 +50,8 @@ export const RegistroClientePage: React.FC = () => {
 
   return (
     <SeccionInicio>
-      <ClienteForm onSubmit={manejarEnvio} cargando={cargando} />
-      <Notificaion
+      <RegistroClienteForm onSubmit={manejarEnvio} cargando={cargando} />
+      <Notificacion
         abierto={notificacion.abierto}
         titulo={notificacion.titulo}
         mensaje={notificacion.mensaje}

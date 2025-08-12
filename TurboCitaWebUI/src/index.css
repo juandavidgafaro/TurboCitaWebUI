@@ -15,7 +15,6 @@ body {
   min-height: 100vh;
 }
 
-/* Estilos para scrollbar personalizada */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -33,7 +32,6 @@ body {
   background: #a8a8a8;
 }
 
-/* Estilos para inputs de Material-UI */
 .MuiTextField-root {
   margin-bottom: 16px;
 }
@@ -42,13 +40,11 @@ body {
   margin-bottom: 16px;
 }
 
-/* Estilos para botones */
 .MuiButton-root {
   text-transform: none !important;
   font-weight: 600 !important;
 }
 
-/* Estilos para notificaciones */
 .MuiAlert-root {
   border-radius: 8px !important;
 }

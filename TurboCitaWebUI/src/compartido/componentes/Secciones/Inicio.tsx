@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Box, CssBaseline } from '@mui/material';
 import { BarraLateral } from './BarraLateral';
+import { Outlet } from 'react-router-dom';
 
 interface SeccionInicioProps {
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }
 
 export const SeccionInicio: React.FC<SeccionInicioProps> = ({ children }) => {
@@ -26,7 +27,7 @@ export const SeccionInicio: React.FC<SeccionInicioProps> = ({ children }) => {
           p: 3,
         }}
       >
-        {children}
+        {children ? children : <Outlet />}
       </Box>
     </Box>
   );

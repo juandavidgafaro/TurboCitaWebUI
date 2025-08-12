@@ -1,47 +1,57 @@
 import React, { useState } from 'react';
 import { SeccionInicio } from '../../../compartido/componentes/Secciones/Inicio';
 import { VehiculoForm } from '../componentes/VehiculoForm';
-import { Notificaion } from '../../../compartido/componentes/UI/Notificacion';
+import { Notificacion } from '../../../compartido/componentes/UI/Notificacion';
 import { servicioTurboCitaAPI } from '../../../nucleo/servicios/TurboCitaAPI';
-import { MESSAGES } from '../../../nucleo/constants';
 import type { ModeloVehiculo } from '../../../nucleo/modelos/ModeloVehiculo';
+import { useParams } from 'react-router-dom';
+import { MENSAJES } from '../../../nucleo';
 
-export const RegistroVehiculoPage: React.FC = () => {
+
+export const RegistroVehiculoPg: React.FC = () => {
+  const { clienteId } = useParams();
+
   const [cargando, setCargando] = useState(false);
   const [notificacion, setNotificacion] = useState({
     abierto: false,
     titulo: '',
     mensaje: '',
+    tipo: ''
   });
 
-  const manejarEnvio = async (datosFormulario: ModeloVehiculo) => {
-/*     setCargando(true);
+  const manejarEnvio = async (datosVehiculo: ModeloVehiculo) => {
+    setCargando(true);
     
     try {
-      const respuesta = await servicioTurboCitaAPI.registrarVehiculo(datosFormulario);
+
+      datosVehiculo.clienteId = Number(clienteId);
+      const respuesta = await servicioTurboCitaAPI.registrarVehiculo(datosVehiculo);
       
       if (respuesta.success) {
         setNotificacion({
           abierto: true,
           titulo: 'Registro Exitoso',
-          mensaje: MESSAGES.SUCCESS.VEHICULO_REGISTRADO,
+          mensaje: MENSAJES.EXITO.VEHICULO_REGISTRADO,
+          tipo: 'exito'
         });
       } else {
         setNotificacion({
           abierto: true,
           titulo: 'Error',
-          mensaje: respuesta.error || MESSAGES.ERROR.GENERAL_ERROR,
+          mensaje: respuesta.error || MENSAJES.ERROR.ERROR_GENERAL,
+          tipo: 'error'
         });
       }
     } catch (error) {
       setNotificacion({
         abierto: true,
         titulo: 'Error',
-        mensaje: MESSAGES.ERROR.GENERAL_ERROR,
+        mensaje: MENSAJES.ERROR.ERROR_GENERAL,
+        tipo: 'error'
       });
     } finally {
       setCargando(false);
-    } */
+    }
   };
 
   const manejarCerrarNotificacion = () => {
@@ -51,9 +61,10 @@ export const RegistroVehiculoPage: React.FC = () => {
   return (
     <SeccionInicio>
       <VehiculoForm onSubmit={manejarEnvio} cargando={cargando} />
-      <Notificaion
+      <Notificacion
         abierto={notificacion.abierto}
         titulo={notificacion.titulo}
+        tipo={notificacion.tipo}
         mensaje={notificacion.mensaje}
         onCerrar={manejarCerrarNotificacion}
       />

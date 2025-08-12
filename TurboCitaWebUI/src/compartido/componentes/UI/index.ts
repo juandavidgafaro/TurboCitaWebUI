@@ -1,1 +1,1 @@
-export { Notificaion as Notification } from './Notificacion'; 
+export { Notificacion as Notification } from './Notificacion'; 

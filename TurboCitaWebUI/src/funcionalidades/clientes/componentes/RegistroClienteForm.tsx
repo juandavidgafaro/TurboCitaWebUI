@@ -11,12 +11,12 @@ import {
   Typography,
 } from '@mui/material';
 import type { ModeloCliente } from '../../../nucleo/modelos/ModeloCliente';
-import { TIPOS_DOCUMENTO, MESSAGES } from '../../../nucleo/constants';
+import { MENSAJES } from '../../../nucleo/constantes/MensajesCons';
+import { TIPOS_DOCUMENTO } from '../../../nucleo/tipos/identificacion.tipo';
 
 interface PropsFormularioCliente {
   onSubmit: (data: ModeloCliente) => void;
   cargando?: boolean;
-  onLimpiarFormulario?: () => void;
 }
 
 const datosIniciales: ModeloCliente = {
@@ -29,31 +29,9 @@ const datosIniciales: ModeloCliente = {
   celular: '',
 };
 
-export const ClienteForm: React.FC<PropsFormularioCliente> = ({ onSubmit, cargando = false, onLimpiarFormulario }) => {
+export const RegistroClienteForm: React.FC<PropsFormularioCliente> = ({ onSubmit, cargando = false }) => {
   const [datosFormulario, setDatosFormulario] = useState<ModeloCliente>(datosIniciales);
   const [errores, setErrores] = useState<Partial<ModeloCliente>>({});
-
-  const limpiarFormulario = () => {
-    setDatosFormulario(datosIniciales);
-    setErrores({});
-  };
-
-  React.useEffect(() => {
-    if (onLimpiarFormulario) {
-      const limpiar = () => {
-        limpiarFormulario();
-        onLimpiarFormulario();
-      };
-      
-      const handleNotificacionCerrada = () => {
-        limpiar();
-      };
-      
-      if (datosFormulario.nombres && !cargando) {
-        setTimeout(handleNotificacionCerrada, 100);
-      }
-    }
-  }, [onLimpiarFormulario, datosFormulario.nombres, cargando]);
 
   const manejarCambio = (campo: keyof ModeloCliente) => (
     evento: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<{ value: unknown }>
@@ -61,7 +39,6 @@ export const ClienteForm: React.FC<PropsFormularioCliente> = ({ onSubmit, cargan
     const valor = evento.target.value as string;
     setDatosFormulario(prev => ({ ...prev, [campo]: valor }));
     
-    // Limpiar error del campo
     if (errores[campo]) {
       setErrores(prev => ({ ...prev, [campo]: '' }));
     }
@@ -71,26 +48,26 @@ export const ClienteForm: React.FC<PropsFormularioCliente> = ({ onSubmit, cargan
     const nuevosErrores: Partial<ModeloCliente> = {};
 
     if (!datosFormulario.nombres.trim()) {
-      nuevosErrores.nombres = MESSAGES.ERROR.REQUIRED_FIELD;
+      nuevosErrores.nombres = MENSAJES.ERROR.CAMPO_REQUERIDO;
     }
     if (!datosFormulario.apellidos.trim()) {
-      nuevosErrores.apellidos = MESSAGES.ERROR.REQUIRED_FIELD;
+      nuevosErrores.apellidos = MENSAJES.ERROR.CAMPO_REQUERIDO;
     }
     if (!datosFormulario.tipoDocumento) {
-      nuevosErrores.tipoDocumento = MESSAGES.ERROR.REQUIRED_FIELD;
+      nuevosErrores.tipoDocumento = MENSAJES.ERROR.CAMPO_REQUERIDO;
     }
     if (!datosFormulario.numeroDocumento.trim()) {
-      nuevosErrores.numeroDocumento = MESSAGES.ERROR.REQUIRED_FIELD;
+      nuevosErrores.numeroDocumento = MENSAJES.ERROR.CAMPO_REQUERIDO;
     }
     if (!datosFormulario.direccion.trim()) {
-      nuevosErrores.direccion = MESSAGES.ERROR.REQUIRED_FIELD;
+      nuevosErrores.direccion = MENSAJES.ERROR.CAMPO_REQUERIDO;
     }
     if (!datosFormulario.celular.trim()) {
-      nuevosErrores.celular = MESSAGES.ERROR.REQUIRED_FIELD;
+      nuevosErrores.celular = MENSAJES.ERROR.CAMPO_REQUERIDO;
     }
 
     if (datosFormulario.correoElectronico && !/\S+@\S+\.\S+/.test(datosFormulario.correoElectronico)) {
-      nuevosErrores.correoElectronico = MESSAGES.ERROR.INVALID_EMAIL;
+      nuevosErrores.correoElectronico = MENSAJES.ERROR.EMAIL_INVALIDO;
     }
 
     setErrores(nuevosErrores);
@@ -102,6 +79,7 @@ export const ClienteForm: React.FC<PropsFormularioCliente> = ({ onSubmit, cargan
     
     if (validarFormulario()) {
       onSubmit(datosFormulario);
+      setDatosFormulario(datosIniciales);
     }
   };
 
@@ -133,11 +111,11 @@ export const ClienteForm: React.FC<PropsFormularioCliente> = ({ onSubmit, cargan
       </Typography>
 
       <Grid container spacing={3}>
-        {/* Nombres */}
+
         <Grid item xs={12} md={6}>
           <TextField
             fullWidth
-            label="Nombres *"
+            label="Nombres"
             value={datosFormulario.nombres}
             onChange={manejarCambio('nombres')}
             error={!!errores.nombres}
@@ -146,11 +124,10 @@ export const ClienteForm: React.FC<PropsFormularioCliente> = ({ onSubmit, cargan
           />
         </Grid>
 
-        {/* Apellidos */}
         <Grid item xs={12} md={6}>
           <TextField
             fullWidth
-            label="Apellidos *"
+            label="Apellidos"
             value={datosFormulario.apellidos}
             onChange={manejarCambio('apellidos')}
             error={!!errores.apellidos}
@@ -159,13 +136,12 @@ export const ClienteForm: React.FC<PropsFormularioCliente> = ({ onSubmit, cargan
           />
         </Grid>
 
-        {/* Tipo de Documento */}
         <Grid item xs={12} md={6}>
           <FormControl fullWidth error={!!errores.tipoDocumento} required>
-            <InputLabel>Tipo de Documento *</InputLabel>
+            <InputLabel>Tipo de Documento</InputLabel>
             <Select
               value={datosFormulario.tipoDocumento}
-              label="Tipo de Documento *"
+              label="Tipo de Documento"
               onChange={(event) => {
                 manejarCambio('tipoDocumento')({
                   target: {
@@ -174,24 +150,24 @@ export const ClienteForm: React.FC<PropsFormularioCliente> = ({ onSubmit, cargan
                   }
                 } as React.ChangeEvent<HTMLInputElement>);
               }}
+              required
             >
               <MenuItem value="">
                 <em>Seleccionar...</em>
               </MenuItem>
               {TIPOS_DOCUMENTO.map((tipo) => (
-                <MenuItem key={tipo.value} value={tipo.value}>
-                  {tipo.label}
+                <MenuItem key={tipo.valor} value={tipo.valor}>
+                  {tipo.etiqueta}
                 </MenuItem>
               ))}
             </Select>
           </FormControl>
         </Grid>
 
-        {/* Número de Documento */}
         <Grid item xs={12} md={6}>
           <TextField
             fullWidth
-            label="Número de Documento *"
+            label="Número de Documento"
             value={datosFormulario.numeroDocumento}
             onChange={manejarCambio('numeroDocumento')}
             error={!!errores.numeroDocumento}
@@ -200,11 +176,10 @@ export const ClienteForm: React.FC<PropsFormularioCliente> = ({ onSubmit, cargan
           />
         </Grid>
 
-        {/* Dirección */}
         <Grid item xs={12} md={6}>
           <TextField
             fullWidth
-            label="Dirección *"
+            label="Dirección"
             value={datosFormulario.direccion}
             onChange={manejarCambio('direccion')}
             error={!!errores.direccion}
@@ -213,7 +188,6 @@ export const ClienteForm: React.FC<PropsFormularioCliente> = ({ onSubmit, cargan
           />
         </Grid>
 
-        {/* Correo Electrónico */}
         <Grid item xs={12} md={6}>
           <TextField
             fullWidth
@@ -223,14 +197,14 @@ export const ClienteForm: React.FC<PropsFormularioCliente> = ({ onSubmit, cargan
             onChange={manejarCambio('correoElectronico')}
             error={!!errores.correoElectronico}
             helperText={errores.correoElectronico}
+            required
           />
         </Grid>
 
-        {/* Celular */}
         <Grid item xs={12} md={6}>
           <TextField
             fullWidth
-            label="Celular *"
+            label="Celular"
             value={datosFormulario.celular}
             onChange={manejarCambio('celular')}
             error={!!errores.celular}

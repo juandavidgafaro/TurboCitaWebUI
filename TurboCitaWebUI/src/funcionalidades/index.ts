@@ -1,2 +1,2 @@
-export * from './clientes/paginas/RegistroClientePage';
-export * from './vehiculos/paginas/RegistroVehiculoPage'; 
+export * from './clientes/paginas/RegistroClientePg';
+export * from './vehiculos/paginas/RegistroVehiculoPg'; 
